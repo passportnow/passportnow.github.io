@@ -1,0 +1,11 @@
+# PassportNow
+> Free passport, CNIC and visa photo maker that works entirely in the browser. Photos are never uploaded.
+
+## Tool
+- [Passport Photo Maker](https://passportnow.github.io/): Pakistan 35x45mm, online upload 350x467, US 2x2, Saudi/UAE/China/Canada sizes, KB limits (20/50/60/100/200KB), 4x6 print sheet.
+
+## Guides
+- [Pakistan passport photo size](https://passportnow.github.io/blog/pakistan-passport-photo-size/)
+- [CNIC photo size](https://passportnow.github.io/blog/cnic-photo-size/)
+- [Photo KB size for online forms](https://passportnow.github.io/blog/photo-kb-size-online-form/)
+- [Print passport photos at home](https://passportnow.github.io/blog/print-passport-photo-at-home/)
