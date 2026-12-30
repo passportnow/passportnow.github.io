@@ -9,6 +9,7 @@ Your photo is **never uploaded** — it is opened, cropped, compressed and downl
 - Pakistan Passport / CNIC — 35 × 45 mm (413 × 531 px)
 - Pakistan online upload — 350 × 467 px
 - US 2×2, UK/EU, Saudi, UAE, China, Canada and stamp sizes, plus custom mm size
+- Background removal on your device, then white/blue/grey/transparent background
 - Face guide with drag, zoom, straighten, brightness and contrast
 - File-size limits for online forms: under 20KB / 50KB / 60KB / 100KB / 200KB
 - 4x6 print sheet with cutting guides
@@ -22,6 +23,6 @@ Your photo is **never uploaded** — it is opened, cropped, compressed and downl
 - [Print passport photos at home](https://passportnow.github.io/blog/print-passport-photo-at-home/)
 
 ## Honest limits
-PassportNow sizes, crops and compresses. It does not remove a busy background, and no tool can
+PassportNow removes the background on your device, then sizes, crops and compresses. No tool can
 guarantee acceptance by an office. Always confirm the requirement on your official form.
 Not affiliated with any government office.

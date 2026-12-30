@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Passport Photo Maker Pakistan — CNIC, Visa &amp; Online Form Sizes | PassportNow</title>
-<meta name="description" content="Make a passport size photo online free: Pakistan passport & CNIC 35x45mm, online upload 350x467, US 2x2, Saudi & UAE visa sizes. Crop with face guide, reduce photo to 20KB/50KB/100KB, download JPG and 4x6 print sheet. Your photo never leaves your device.">
+<meta name="description" content="Make a passport size photo online free: Pakistan passport & CNIC 35x45mm, online upload 350x467, US 2x2, Saudi & UAE visa sizes. Remove background, crop with face guide, reduce photo to 20KB/50KB/100KB, download JPG and 4x6 print sheet. Your photo never leaves your device.">
 <meta name="keywords" content="passport photo maker, passport size photo online, Pakistan passport photo size, CNIC photo size, passport photo 35x45, photo size 20kb, passport photo print sheet, visa photo maker">
 <link rel="canonical" href="https://passportnow.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PassportNow">
 <meta property="og:title" content="Passport Photo Maker — Pakistan, CNIC & Visa Sizes">
-<meta property="og:description" content="Crop, resize and compress your passport photo free. Photo stays on your device — nothing is uploaded.">
+<meta property="og:description" content="Remove background, crop, resize and compress your passport photo free. Photo stays on your device — nothing is uploaded.">
 <meta property="og:url" content="https://passportnow.github.io/">
 <meta property="og:image" content="https://passportnow.github.io/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
 <style>
 :root{--bg:#eef4fb;--bg2:#dcebfb;--card:#ffffff;--ink:#10233c;--muted:#5a6f88;--line:#d7e4f2;--brand:#0b2a4a;--brand2:#0e5aa8;--accent:#0fb5a3;--gold:#f2b63c;--danger:#c0392b;--shadow:0 18px 45px rgba(11,42,74,.14);--radius:20px}
 html[data-theme="dark"]{--bg:#081627;--bg2:#0b2138;--card:#10283f;--ink:#eaf3fd;--muted:#a9bfd6;--line:#1e3d5c;--brand:#0d2f52;--brand2:#2f8fe8;--shadow:0 18px 45px rgba(0,0,0,.45)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",Arial,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);line-height:1.6}
 a{color:var(--brand2);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -160,6 +160,9 @@ footer ul{list-style:none;margin:0;padding:0}footer li{padding:4px 0}
 </div>
 <input type="file" id="file" accept="image/*" hidden>
 <button class="btn btn-ghost" id="sampleBtn" type="button" data-i18n="sample">No photo handy? Try with a sample</button>
+<button class="btn btn-main" id="bgBtn" type="button" disabled data-i18n="bgRemove">✂️ Remove Background</button>
+<button class="btn btn-ghost" id="bgUndoBtn" type="button" hidden data-i18n="bgUndo">↩️ Restore Original Photo</button>
+<p class="note" data-i18n="bgRemoveNote">Background removal runs on your own device — your photo is still never uploaded. First use downloads a small AI file, so it may take a few seconds.</p>
 
 <p class="step" style="margin-top:22px"><i>2</i><span data-i18n="s2">Pick the size</span></p>
 <div class="presets" id="presets"></div>
@@ -202,14 +205,15 @@ footer ul{list-style:none;margin:0;padding:0}footer li{padding:4px 0}
 </div>
 <label class="f" for="rot" data-i18n="rot">Straighten (tilt)</label>
 <input type="range" id="rot" min="-15" max="15" step="0.5" value="0">
-<label class="f" data-i18n="bgL">Edge fill colour</label>
+<label class="f" data-i18n="bgL">Background colour</label>
 <div class="bgrow" id="bgrow">
 <button type="button" class="bgsw active" data-bg="#ffffff" style="background:#ffffff" aria-label="White"></button>
 <button type="button" class="bgsw" data-bg="#dbeafe" style="background:#dbeafe" aria-label="Light blue"></button>
 <button type="button" class="bgsw" data-bg="#e5e7eb" style="background:#e5e7eb" aria-label="Light grey"></button>
 <button type="button" class="bgsw" data-bg="#3b82c4" style="background:#3b82c4" aria-label="Blue"></button>
+<button type="button" class="bgsw" data-bg="transparent" style="background:repeating-conic-gradient(#cbd5e1 0 25%,#fff 0 50%) 0 0/14px 14px" aria-label="Transparent"></button>
 </div>
-<p class="note" data-i18n="bgNote">This fills empty edges only — it does not remove a busy background. A photo against a plain light wall gives the best result.</p>
+<p class="note" data-i18n="bgNote">Remove the background first, then pick any colour — or transparent for a PNG with no background. Passport and CNIC photos normally need white.</p>
 
 <button class="btn btn-main" id="dlBtn" type="button" disabled data-i18n="dl">⬇️ Download Photo</button>
 <button class="btn btn-alt" id="sheetBtn" type="button" disabled data-i18n="sheet">🖨️ Download 4x6 Print Sheet</button>
@@ -268,7 +272,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li{padding:4px 0}
 <details><summary data-i18n="q1">What is the Pakistan passport photo size?</summary><p data-i18n="a1">The common size is 35 × 45 mm (3.5 × 4.5 cm), which is 413 × 531 pixels at print quality. Some online portals instead ask for a 350 × 467 pixel upload — both options are in the maker above.</p></details>
 <details><summary data-i18n="q2">Is my photo uploaded anywhere?</summary><p data-i18n="a2">No. Your photo is opened, cropped and downloaded inside your own browser. Nothing is sent to a server and nothing is stored by us.</p></details>
 <details><summary data-i18n="q3">How do I get my photo under 20KB or 50KB?</summary><p data-i18n="a3">Select the KB limit before downloading. PassportNow compresses the JPG step by step until it fits under your limit, keeping the pixel size unchanged.</p></details>
-<details><summary data-i18n="q4">Can this remove my background?</summary><p data-i18n="a4">Not yet. The edge-fill colour only fills empty corners when you zoom out. For the best result, take the photo against a plain light wall.</p></details>
+<details><summary data-i18n="q4">Can this remove my background?</summary><p data-i18n="a4">Yes. Tap “Remove Background” and the background is cut out on your own device, then you can put white, blue, grey or transparent behind you. Your photo is still never uploaded. Clean edges work best when your photo is clear and you are the only person in it.</p></details>
 <details><summary data-i18n="q5">How do I print the sheet?</summary><p data-i18n="a5">Download the 4x6 print sheet, print it on photo paper at 100% scale (not “fit to page”), then cut along the dashed guides.</p></details>
 <details><summary data-i18n="q6">Will my photo definitely be accepted?</summary><p data-i18n="a6">No tool can promise that. Every office checks pose, expression, lighting and its own rules. Match the size and KB limit on your form, follow the checklist, and retake the photo if your appearance has changed.</p></details>
 </section>
@@ -318,7 +322,7 @@ const PRESETS=[
 {id:"stamp",name:"Stamp Size",sub:"20 × 25 mm · 236 × 295",w:236,h:295},
 {id:"custom",name:"Custom Size",sub:"Your own mm size",w:413,h:531}
 ];
-const S={img:null,preset:PRESETS[0],zoom:1,ox:0,oy:0,rot:0,bright:100,contrast:100,bg:"#ffffff",lang:localStorage.getItem("pn_lang")||"en"};
+const S={img:null,original:null,bgRemoved:false,preset:PRESETS[0],zoom:1,ox:0,oy:0,rot:0,bright:100,contrast:100,bg:"#ffffff",lang:localStorage.getItem("pn_lang")||"en"};
 const cv=$("cv"),ctx=cv.getContext("2d");
 
 const I18N={
@@ -331,7 +335,7 @@ sample:"فوٹو نہیں ہے؟ نمونے سے آزمائیں",s2:"سائز م
 kbL:"فائل کے وزن کی حد (آن لائن فارم کے لیے)",kb0:"کوئی حد نہیں — بہترین معیار",fmtL:"فارمیٹ",
 fmtNote:"اگر وزن کی حد منتخب کریں تو فوٹو اسی حد میں لانے کے لیے دبائی جائے گی۔",
 s3:"چہرہ گائیڈ میں رکھیں",zoom:"بڑا چھوٹا کریں",bright:"روشنی",contrast:"رنگ کی گہرائی",rot:"ٹیڑھ سیدھی کریں",
-bgL:"کناروں کا رنگ",bgNote:"یہ صرف خالی کنارے بھرتا ہے، مصروف پس منظر ختم نہیں کرتا۔ صاف ہلکی دیوار کے سامنے لی گئی فوٹو سب سے اچھا نتیجہ دیتی ہے۔",
+bgL:"پس منظر کا رنگ",bgNote:"پہلے پس منظر ختم کریں، پھر کوئی بھی رنگ منتخب کریں، یا بغیر پس منظر والی فوٹو کے لیے شفاف رکھیں۔ پاسپورٹ اور شناختی کارڈ کے لیے عام طور پر سفید رنگ چاہیے۔",bgRemove:"✂️ پس منظر ختم کریں",bgUndo:"↩️ اصل فوٹو واپس لائیں",bgRemoveNote:"پس منظر آپ کے اپنے موبائل میں ختم ہوتا ہے، فوٹو پھر بھی کہیں اپ لوڈ نہیں ہوتی۔ پہلی بار ایک چھوٹی ذہین فائل آئے گی، اس لیے چند لمحے لگ سکتے ہیں۔",
 dl:"⬇️ فوٹو ڈاؤن لوڈ کریں",sheet:"🖨️ پرنٹ شیٹ ڈاؤن لوڈ کریں",reset:"دوبارہ شروع کریں",
 howH:"یہ کیسے کام کرتا ہے",howS:"تین قدم، کوئی اکاؤنٹ نہیں، کوئی اپ لوڈ نہیں۔ سب کچھ آپ کے براؤزر میں ہوتا ہے۔",
 how1h:"۱۔ فوٹو منتخب کریں",how1p:"موبائل یا کمپیوٹر سے صاف، سامنے سے لی گئی فوٹو منتخب کریں۔ ہو سکے تو صاف ہلکی دیوار کے سامنے کھڑے ہوں۔",
@@ -348,7 +352,7 @@ faqH:"عام سوالات",
 q1:"پاکستان پاسپورٹ فوٹو کا سائز کیا ہے؟",a1:"عام سائز پینتیس ضرب پینتالیس ملی میٹر ہے، جو پرنٹ معیار پر چار سو تیرہ ضرب پانچ سو اکتیس پکسل بنتا ہے۔ کچھ آن لائن پورٹل اس کے بجائے تین سو پچاس ضرب چار سو سڑسٹھ پکسل مانگتے ہیں، دونوں انتخاب اوپر موجود ہیں۔",
 q2:"کیا میری فوٹو کہیں اپ لوڈ ہوتی ہے؟",a2:"نہیں۔ آپ کی فوٹو آپ کے اپنے براؤزر میں کھلتی، کٹتی اور ڈاؤن لوڈ ہوتی ہے۔ کچھ بھی کسی سرور پر نہیں بھیجا جاتا اور ہم کچھ محفوظ نہیں کرتے۔",
 q3:"فوٹو بیس یا پچاس کے بی سے کم کیسے کروں؟",a3:"ڈاؤن لوڈ سے پہلے وزن کی حد منتخب کریں۔ یہ میکر فوٹو کو قدم بہ قدم دبا کر آپ کی حد سے کم کر دیتا ہے اور پکسل سائز وہی رہتا ہے۔",
-q4:"کیا یہ پس منظر ختم کر سکتا ہے؟",a4:"ابھی نہیں۔ کناروں کا رنگ صرف خالی کونے بھرتا ہے۔ بہترین نتیجے کے لیے فوٹو صاف ہلکی دیوار کے سامنے لیں۔",
+q4:"کیا یہ پس منظر ختم کر سکتا ہے؟",a4:"جی ہاں۔ پس منظر ختم کرنے والا بٹن دبائیں، پس منظر آپ کے اپنے موبائل میں کٹ جائے گا، پھر پیچھے سفید، نیلا، سرمئی یا شفاف رنگ رکھ سکتے ہیں۔ فوٹو پھر بھی کہیں اپ لوڈ نہیں ہوتی۔ صاف فوٹو اور اکیلے شخص والی فوٹو میں کنارے سب سے صاف آتے ہیں۔",
 q5:"شیٹ کیسے پرنٹ کروں؟",a5:"پرنٹ شیٹ ڈاؤن لوڈ کریں، فوٹو پیپر پر پورے سائز میں پرنٹ کریں، پھر لکیروں کے ساتھ کاٹ لیں۔",
 q6:"کیا میری فوٹو لازمی قبول ہوگی؟",a6:"کوئی ٹول یہ وعدہ نہیں کر سکتا۔ ہر دفتر انداز، تاثر، روشنی اور اپنے اصول چیک کرتا ہے۔ فارم کا سائز اور وزن ملائیں، شرائط پوری کریں، اور شکل بدل گئی ہو تو نئی فوٹو لیں۔",
 blogH:"رہنما مضامین",blogS:"پاکستان پاسپورٹ، شناختی کارڈ اور آن لائن فارم فوٹو کے مختصر عملی مضامین۔",
@@ -409,7 +413,7 @@ function syncCanvas(){
 function drawTo(c){
   const x=c.getContext("2d"),W=c.width,H=c.height;
   x.save();
-  x.fillStyle=S.bg;x.fillRect(0,0,W,H);
+  if(S.bg!=="transparent"){x.fillStyle=S.bg;x.fillRect(0,0,W,H);}
   if(S.img){
     const iw=S.img.width,ih=S.img.height;
     const base=Math.max(W/iw,H/ih)*S.zoom;
@@ -428,7 +432,7 @@ function updateInfo(){
   $("outinfo").innerHTML=S.img
     ?(ur?"تیار سائز: ":"Output: ")+"<b>"+w+" × "+h+" px</b>"+(kb?" · "+(ur?"حد: ":"limit: ")+"<b>"+kb+" KB</b>":"")
     :(ur?"شروع کرنے کے لیے فوٹو منتخب کریں":"Choose a photo to begin");
-  $("dlBtn").disabled=!S.img;$("sheetBtn").disabled=!S.img;
+  $("dlBtn").disabled=!S.img;$("sheetBtn").disabled=!S.img;$("bgBtn").disabled=!S.img||S.bgRemoved;
 }
 function showMsg(t,ok){
   const m=$("msg");m.textContent=t;m.className="msg "+(ok?"ok":"err");
@@ -443,7 +447,7 @@ async function loadFile(file){
     let bmp;
     try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}
     catch(e){bmp=await createImageBitmap(file);}
-    S.img=bmp;resetAdjust(false);
+    S.img=bmp;S.original=bmp;S.bgRemoved=false;$("bgUndoBtn").hidden=true;resetAdjust(false);
     showMsg(S.lang==="ur"?"فوٹو تیار ہے۔ چہرہ گائیڈ میں رکھ کر ڈاؤن لوڈ کریں۔":"Photo ready. Fit your face in the guide, then download.",true);
   }catch(e){
     showMsg(S.lang==="ur"?"یہ فوٹو نہیں کھل سکی۔ اگر یہ آئی فون کی خاص فائل ہے تو پہلے عام فوٹو میں بدل کر آزمائیں۔":"This photo could not be opened. If it is an iPhone HEIC file, convert it to JPG first and try again.");
@@ -453,7 +457,7 @@ async function loadFile(file){
 function resetAdjust(clearImg=true){
   S.zoom=1;S.ox=0;S.oy=0;S.rot=0;S.bright=100;S.contrast=100;
   $("zoom").value=1;$("rot").value=0;$("bright").value=100;$("contrast").value=100;
-  if(clearImg)S.img=null;
+  if(clearImg){S.img=null;S.original=null;S.bgRemoved=false;$("bgUndoBtn").hidden=true;}
   draw();updateInfo();
 }
 const drop=$("drop"),fileIn=$("file");
@@ -477,7 +481,7 @@ $("sampleBtn").onclick=()=>{
   x.beginPath();x.ellipse(462,440,17,11,0,0,7);x.fill();
   x.strokeStyle="#b5794d";x.lineWidth=7;x.lineCap="round";
   x.beginPath();x.arc(400,520,55,0.25*Math.PI,0.75*Math.PI);x.stroke();
-  createImageBitmap(c).then(b=>{S.img=b;resetAdjust(false);draw();updateInfo();});
+  createImageBitmap(c).then(b=>{S.img=b;S.original=b;S.bgRemoved=false;$("bgUndoBtn").hidden=true;resetAdjust(false);draw();updateInfo();});
 };
 
 let drag=null;
@@ -510,12 +514,14 @@ $("resetBtn").onclick=()=>{resetAdjust(true);fileIn.value="";};
 function canvasBlob(c,type,q){return new Promise(r=>c.toBlob(r,type,q));}
 async function exportPhoto(){
   const{w,h}=presetSize();
+  const keepBg=S.bg;
+  if(S.bg==="transparent"&&$("fmt").value!=="png")S.bg="#ffffff";
   const c=document.createElement("canvas");c.width=w;c.height=h;drawTo(c);
   const kb=+$("kblimit").value;
   let fmt=$("fmt").value;
   if(kb&&fmt==="png")fmt="jpg";
-  if(fmt==="png")return{blob:await canvasBlob(c,"image/png"),ext:"png"};
-  if(!kb)return{blob:await canvasBlob(c,"image/jpeg",0.94),ext:"jpg"};
+  if(fmt==="png"){const b=await canvasBlob(c,"image/png");S.bg=keepBg;return{blob:b,ext:"png"};}
+  if(!kb){const b=await canvasBlob(c,"image/jpeg",0.94);S.bg=keepBg;return{blob:b,ext:"jpg"};}
   const limit=kb*1024;
   let lo=0.25,hi=0.95,best=null;
   for(let i=0;i<9;i++){
@@ -523,6 +529,7 @@ async function exportPhoto(){
     if(b.size<=limit){best=b;lo=q;}else hi=q;
   }
   if(!best)best=await canvasBlob(c,"image/jpeg",0.25);
+  S.bg=keepBg;
   return{blob:best,ext:"jpg"};
 }
 function save(blob,name){
@@ -541,7 +548,8 @@ $("dlBtn").onclick=async()=>{
 $("sheetBtn").onclick=async()=>{
   if(!S.img)return;
   const{w,h}=presetSize();
-  const photo=document.createElement("canvas");photo.width=w;photo.height=h;drawTo(photo);
+  const keepBg=S.bg;if(S.bg==="transparent")S.bg="#ffffff";
+  const photo=document.createElement("canvas");photo.width=w;photo.height=h;drawTo(photo);S.bg=keepBg;
   const sheet=document.createElement("canvas");sheet.width=1200;sheet.height=1800;
   const x=sheet.getContext("2d");
   x.fillStyle="#ffffff";x.fillRect(0,0,1200,1800);
@@ -568,6 +576,67 @@ $("sheetBtn").onclick=async()=>{
   const blob=await canvasBlob(sheet,"image/jpeg",0.94);
   save(blob,"passportnow-print-sheet-4x6.jpg");
   showMsg((S.lang==="ur"?"پرنٹ شیٹ ڈاؤن لوڈ ہو گئی: ":"Print sheet downloaded: ")+(cols*rows)+(S.lang==="ur"?" فوٹو":" photos"),true);
+};
+
+let segPromise=null;
+function loadSegmenter(){
+  if(segPromise)return segPromise;
+  segPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement("script");
+    sc.src="vendor/selfie_segmentation.js";
+    sc.onload=()=>{
+      try{
+        const seg=new SelfieSegmentation({locateFile:f=>"vendor/"+f});
+        seg.setOptions({modelSelection:1});
+        resolve(seg);
+      }catch(e){reject(e);}
+    };
+    sc.onerror=()=>reject(new Error("load"));
+    document.head.appendChild(sc);
+  });
+  return segPromise;
+}
+async function removeBackground(){
+  if(!S.img||S.bgRemoved)return;
+  const btn=$("bgBtn"),ur=S.lang==="ur";
+  btn.disabled=true;
+  btn.textContent=ur?"⏳ پس منظر ختم ہو رہا ہے…":"⏳ Removing background…";
+  try{
+    const seg=await loadSegmenter();
+    const src=S.original||S.img;
+    const scale=Math.min(1,1600/Math.max(src.width,src.height));
+    const w=Math.round(src.width*scale),h=Math.round(src.height*scale);
+    const input=document.createElement("canvas");input.width=w;input.height=h;
+    input.getContext("2d").drawImage(src,0,0,w,h);
+    const mask=await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error("timeout")),60000);
+      seg.onResults(r=>{clearTimeout(timer);resolve(r.segmentationMask);});
+      seg.send({image:input}).catch(e=>{clearTimeout(timer);reject(e);});
+    });
+    const cut=document.createElement("canvas");cut.width=w;cut.height=h;
+    const x=cut.getContext("2d");
+    x.drawImage(input,0,0);
+    x.globalCompositeOperation="destination-in";
+    x.filter="blur(1px)";
+    x.drawImage(mask,0,0,w,h);
+    S.img=await createImageBitmap(cut);
+    S.bgRemoved=true;
+    $("bgUndoBtn").hidden=false;
+    draw();updateInfo();
+    showMsg(ur?"پس منظر ختم ہو گیا۔ اب نیچے سے رنگ منتخب کر کے ڈاؤن لوڈ کریں۔":"Background removed. Now pick a colour below and download.",true);
+  }catch(e){
+    segPromise=null;
+    showMsg(ur?"پس منظر ختم نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ آزمائیں، یا صاف دیوار والی فوٹو استعمال کریں۔":"Background removal could not finish. Check your internet and try again, or use a photo against a plain wall.");
+  }finally{
+    btn.textContent=ur?"✂️ پس منظر ختم کریں":"✂️ Remove Background";
+    updateInfo();
+  }
+}
+$("bgBtn").onclick=removeBackground;
+$("bgUndoBtn").onclick=()=>{
+  if(!S.original)return;
+  S.img=S.original;S.bgRemoved=false;$("bgUndoBtn").hidden=true;
+  draw();updateInfo();
 };
 
 buildPresets();syncCanvas();applyLang();
