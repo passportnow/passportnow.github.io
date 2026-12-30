@@ -1,0 +1,5 @@
+Background removal uses MediaPipe Selfie Segmentation by Google,
+licensed under the Apache License, Version 2.0.
+Source: https://www.npmjs.com/package/@mediapipe/selfie_segmentation
+License: https://www.apache.org/licenses/LICENSE-2.0
+The model runs entirely in the visitor's browser; photos are never uploaded.
