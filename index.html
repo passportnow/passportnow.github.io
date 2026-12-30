@@ -613,12 +613,23 @@ async function removeBackground(){
       seg.onResults(r=>{clearTimeout(timer);resolve(r.segmentationMask);});
       seg.send({image:input}).catch(e=>{clearTimeout(timer);reject(e);});
     });
+    // Sharpen the mask edge so no coloured fringe (greenery) survives around hair/shoulders
+    const mc=document.createElement("canvas");mc.width=w;mc.height=h;
+    const mx=mc.getContext("2d");mx.drawImage(mask,0,0,w,h);
+    const md=mx.getImageData(0,0,w,h),px=md.data;
+    for(let i=0;i<px.length;i+=4){const a=px[i+3]/255;let t=(a-0.48)/0.24;t=t<0?0:t>1?1:t;t=t*t*(3-2*t);px[i]=px[i+1]=px[i+2]=255;px[i+3]=Math.round(t*255);}
+    mx.putImageData(md,0,0);
     const cut=document.createElement("canvas");cut.width=w;cut.height=h;
     const x=cut.getContext("2d");
     x.drawImage(input,0,0);
     x.globalCompositeOperation="destination-in";
-    x.filter="blur(1px)";
-    x.drawImage(mask,0,0,w,h);
+    x.filter="blur(0.6px)";
+    x.drawImage(mc,0,0);
+    x.globalCompositeOperation="source-over";x.filter="none";
+    // Remove green colour spill left on edge pixels
+    const cd=x.getImageData(0,0,w,h),cp=cd.data;
+    for(let i=0;i<cp.length;i+=4){if(cp[i+3]>0){const cap=Math.max(cp[i],cp[i+2])+14;if(cp[i+1]>cap)cp[i+1]=cap;}}
+    x.putImageData(cd,0,0);
     S.img=await createImageBitmap(cut);
     S.bgRemoved=true;
     $("bgUndoBtn").hidden=false;
